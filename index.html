@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 20th Birthday, Neha ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cinzel+Decorative:wght@400;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/twemoji.min.js" crossorigin="anonymous"></script>
+<style>
+/* Twemoji inline images */
+img.emoji {
+  height: 1.1em;
+  width: 1.1em;
+  vertical-align: -0.15em;
+  display: inline-block;
+}
+/* Crown / hug icon on slide 1 */
+.crown-icon img.emoji {
+  height: 2.8rem;
+  width: 2.8rem;
+  vertical-align: middle;
+}
+/* Heart-pulse span on slide 5 */
+.heart-pulse img.emoji {
+  height: 1.3em;
+  width: 1.3em;
+  vertical-align: -0.2em;
+}
+/* ════════════════════════════════════════
+   ROOT VARIABLES
+════════════════════════════════════════ */
+:root {
+  --midnight:    #05050f;
+  --gold:        #c9a84c;
+  --gold-light:  #f0d080;
+  --gold-glow:   #ffe080;
+  --soft-rose:   #ff6b9d;
+  --lavender:    #c4aff5;
+  --font-display:'Cinzel Decorative', serif;
+  --font-serif:  'Cormorant Garamond', serif;
+  --font-heading:'Playfair Display', serif;
+  --font-body:   'Montserrat', sans-serif;
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body {
+  width:100%; height:100%;
+  overflow:hidden;
+  font-family: var(--font-body);
+  background: var(--midnight);
+  color:#fff;
+  user-select:none;
+}
+
+/* ════════════════════════════════════════
+   BACKGROUND — DEEP GLOW ORBS
+════════════════════════════════════════ */
+.bg-base {
+  position:fixed; inset:0; z-index:0;
+  background:#05050f;
+}
+.bg-orbs {
+  position:fixed; inset:0; z-index:0;
+  background:
+    radial-gradient(ellipse 70% 60% at 20% 20%, rgba(88,28,200,0.58) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(140,20,120,0.48) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 60% 10%, rgba(40,10,100,0.72) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 45% at 85% 15%, rgba(201,80,160,0.32) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 55% at 10% 85%, rgba(60,20,180,0.48) 0%, transparent 60%),
+    radial-gradient(ellipse 35% 30% at 50% 95%, rgba(180,60,255,0.22) 0%, transparent 50%);
+  animation: orbBreath 10s ease-in-out infinite alternate;
+}
+@keyframes orbBreath {
+  0%   { transform:scale(1) rotate(0deg);   opacity:.85; }
+  50%  { transform:scale(1.07) rotate(2deg); opacity:1;   }
+  100% { transform:scale(.95) rotate(-1deg); opacity:.88; }
+}
+.bg-shift {
+  position:fixed; inset:0; z-index:0;
+  background: linear-gradient(135deg,
+    rgba(10,0,40,0.5) 0%,
+    rgba(50,10,120,0.25) 40%,
+    rgba(100,20,80,0.2) 70%,
+    rgba(10,0,40,0.5) 100%);
+  background-size:400% 400%;
+  animation: bgDrift 20s ease infinite;
+  mix-blend-mode:screen;
+}
+@keyframes bgDrift {
+  0%  { background-position:0% 50%; }
+  50% { background-position:100% 50%; }
+  100%{ background-position:0% 50%; }
+}
+
+/* ════════════════════════════════════════
+   STAR FIELD
+════════════════════════════════════════ */
+.star-field { position:fixed; inset:0; z-index:1; pointer-events:none; }
+.star {
+  position:absolute; border-radius:50%;
+  background:rgba(255,255,255,0.85);
+  animation: twinkle ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%,100%{ opacity:.15; transform:scale(1); }
+  50%    { opacity:1;   transform:scale(1.7); }
+}
+
+/* ════════════════════════════════════════
+   FLOATING BUBBLES
+════════════════════════════════════════ */
+.bubbles { position:fixed; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
+.bubble {
+  position:absolute; bottom:-130px; border-radius:50%;
+  background:radial-gradient(circle at 32% 28%, rgba(220,180,255,0.24), rgba(120,60,220,0.10));
+  border:1px solid rgba(180,140,255,0.24);
+  backdrop-filter:blur(3px);
+  box-shadow:0 0 22px rgba(160,100,255,0.18), inset 0 0 14px rgba(255,255,255,0.06);
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp {
+  0%   { transform:translateY(0) translateX(0) scale(1); opacity:0; }
+  10%  { opacity:1; }
+  90%  { opacity:.65; }
+  100% { transform:translateY(-112vh) translateX(var(--drift)) scale(1.12); opacity:0; }
+}
+
+/* ════════════════════════════════════════
+   TRANSITION FLASH OVERLAY
+════════════════════════════════════════ */
+#flashOverlay {
+  position:fixed; inset:0; z-index:100;
+  pointer-events:none;
+  background:radial-gradient(ellipse at center,
+    rgba(200,160,255,0.18) 0%,
+    rgba(140,80,220,0.10) 40%,
+    transparent 70%);
+  opacity:0;
+  transition:opacity 0.08s ease;
+}
+#flashOverlay.flash { opacity:1; }
+
+/* ════════════════════════════════════════
+   PARTICLE CANVAS
+════════════════════════════════════════ */
+#particleCanvas {
+  position:fixed; inset:0; z-index:99;
+  pointer-events:none;
+}
+
+/* ════════════════════════════════════════
+   SLIDES
+════════════════════════════════════════ */
+.slides-container { position:fixed; inset:0; z-index:10; overflow:hidden; }
+
+.slide {
+  position:absolute; inset:0;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding:2rem;
+  opacity:0; pointer-events:none;
+  will-change:transform, opacity;
+}
+
+/* ── State classes driven by JS ── */
+.slide.state-current  { opacity:1; pointer-events:all; transform:translateX(0) scale(1); }
+
+/* entering from right (forward) */
+.slide.state-enter-right { opacity:0; transform:translateX(60px) scale(0.96); }
+/* entering from left (backward) */
+.slide.state-enter-left  { opacity:0; transform:translateX(-60px) scale(0.96); }
+
+/* exiting to left (forward) */
+.slide.state-exit-left  { opacity:0; transform:translateX(-60px) scale(0.96); }
+/* exiting to right (backward) */
+.slide.state-exit-right { opacity:0; transform:translateX(60px) scale(0.96); }
+
+/* animated variants */
+.slide.anim {
+  transition:
+    opacity .75s var(--ease-premium),
+    transform .75s var(--ease-premium);
+}
+
+/* ════════════════════════════════════════
+   GLASS CARD
+════════════════════════════════════════ */
+.glass-card {
+  background:rgba(255,255,255,0.045);
+  border:1px solid rgba(200,170,255,0.20);
+  backdrop-filter:blur(28px);
+  -webkit-backdrop-filter:blur(28px);
+  border-radius:28px;
+  padding:3rem 3.5rem;
+  max-width:680px; width:100%;
+  box-shadow:
+    0 8px 60px rgba(0,0,0,0.55),
+    0 0 0 1px rgba(120,80,200,0.13),
+    0 0 70px rgba(100,40,200,0.2),
+    inset 0 1px 0 rgba(255,255,255,0.10);
+  text-align:center;
+  transition:box-shadow .4s ease;
+}
+.slide.state-current .glass-card {
+  animation:cardReveal .65s .1s both var(--ease-premium);
+}
+@keyframes cardReveal {
+  from { opacity:0; transform:translateY(22px) scale(0.97); }
+  to   { opacity:1; transform:translateY(0) scale(1); }
+}
+
+/* ════════════════════════════════════════
+   TYPOGRAPHY
+════════════════════════════════════════ */
+.title-main {
+  font-family:var(--font-display);
+  font-size:clamp(1.75rem, 5vw, 3.6rem);
+  font-weight:700; line-height:1.28;
+  letter-spacing:.04em;
+  background:linear-gradient(135deg,var(--gold-glow) 0%,var(--gold) 35%,var(--soft-rose) 70%,var(--lavender) 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  animation:textGlow 3s ease-in-out infinite alternate;
+}
+@keyframes textGlow {
+  0%  { filter:drop-shadow(0 0 18px rgba(201,168,76,.45)) drop-shadow(0 0 40px rgba(140,60,220,.2)); }
+  100%{ filter:drop-shadow(0 0 42px rgba(201,168,76,.9)) drop-shadow(0 0 80px rgba(255,107,157,.38)) drop-shadow(0 0 120px rgba(140,60,220,.32)); }
+}
+
+.subtitle {
+  font-family:var(--font-body);
+  font-size:clamp(.7rem, 2vw, .85rem);
+  color:rgba(240,208,128,.82);
+  letter-spacing:.28em; font-weight:400;
+  margin-top:1rem; text-transform:uppercase;
+}
+
+.quote-text {
+  font-family:var(--font-heading);
+  font-size:clamp(1.4rem, 3.8vw, 2.4rem);
+  font-weight:400; font-style:italic; line-height:1.65;
+  color:var(--gold-light);
+  filter:drop-shadow(0 0 14px rgba(201,168,76,.45));
+}
+.quote-attr {
+  margin-top:1.2rem;
+  font-family:var(--font-body);
+  font-size:.76rem; letter-spacing:.25em;
+  color:var(--lavender); text-transform:uppercase;
+}
+
+.gold-line {
+  width:80px; height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:1.5rem auto; border-radius:2px;
+}
+
+/* ════════════════════════════════════════
+   BUTTONS
+════════════════════════════════════════ */
+.btn {
+  display:inline-flex; align-items:center; gap:.5rem;
+  margin-top:1.8rem;
+  padding:.88rem 2.5rem;
+  font-family:var(--font-body);
+  font-size:.76rem; font-weight:600;
+  letter-spacing:.2em; text-transform:uppercase;
+  color:#1a0a30;
+  background:linear-gradient(135deg, var(--gold-glow), var(--gold));
+  border:none; border-radius:50px; cursor:pointer;
+  animation:pulseShadow 2.6s ease-in-out infinite;
+  transition:transform .22s, filter .22s;
+  position:relative; overflow:hidden;
+}
+.btn::after {
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(120deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%);
+  transform:translateX(-100%);
+  transition:transform .55s ease;
+}
+.btn:hover::after { transform:translateX(100%); }
+.btn:hover { transform:translateY(-3px) scale(1.05); filter:brightness(1.13); }
+.btn:active { transform:scale(.97); }
+@keyframes pulseShadow {
+  0%,100%{ box-shadow:0 4px 28px rgba(201,168,76,.42), 0 0 0 0 rgba(201,168,76,.28); }
+  50%    { box-shadow:0 4px 42px rgba(201,168,76,.65), 0 0 0 14px rgba(201,168,76,0); }
+}
+
+/* ────────────────
+   BACK BUTTON
+──────────────── */
+.btn-back {
+  display:inline-flex; align-items:center; gap:.45rem;
+  margin-top:1.2rem;
+  padding:.62rem 1.8rem;
+  font-family:var(--font-body);
+  font-size:.7rem; font-weight:500;
+  letter-spacing:.18em; text-transform:uppercase;
+  color:rgba(200,170,255,.75);
+  background:transparent;
+  border:1px solid rgba(180,140,255,.22);
+  border-radius:50px; cursor:pointer;
+  transition:all .25s ease;
+  position:relative; overflow:hidden;
+}
+.btn-back::before {
+  content:'';
+  position:absolute; inset:0;
+  background:rgba(140,80,255,.08);
+  opacity:0; transition:opacity .25s;
+}
+.btn-back:hover { color:rgba(220,200,255,.95); border-color:rgba(200,160,255,.45); }
+.btn-back:hover::before { opacity:1; }
+.btn-back:active { transform:scale(.96); }
+
+.btn-row {
+  display:flex; flex-direction:column;
+  align-items:center; gap:.2rem;
+}
+
+/* ════════════════════════════════════════
+   SLIDE 1
+════════════════════════════════════════ */
+.crown-icon {
+  font-size:3rem; margin-bottom:.4rem;
+  display:block;
+  animation:bob 2.6s ease-in-out infinite;
+}
+@keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+/* ════════════════════════════════════════
+   SLIDE 2 — QUOTE
+════════════════════════════════════════ */
+.quote-wrap { position:relative; padding:.5rem 1rem; }
+.open-quote, .close-quote {
+  position:absolute; font-family:var(--font-heading);
+  font-size:7rem; line-height:1;
+  color:rgba(201,168,76,.13); font-style:italic;
+}
+.open-quote  { top:-1.5rem; left:-1rem; }
+.close-quote { bottom:-3rem; right:-.5rem; }
+
+/* ════════════════════════════════════════
+   SLIDE 3 — TYPEWRITER
+════════════════════════════════════════ */
+#typewriter {
+  font-family:var(--font-serif);
+  font-size:clamp(1.1rem, 2.6vw, 1.4rem);
+  font-style:italic; color:rgba(240,215,255,.92);
+  line-height:2; font-weight:300; min-height:5.5rem;
+}
+.cursor {
+  display:inline-block; width:2px; height:1.1em;
+  background:var(--gold); margin-left:2px;
+  vertical-align:middle;
+  animation:blink .75s step-end infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* ════════════════════════════════════════
+   SLIDE 4 — LETTER
+════════════════════════════════════════ */
+#slide4 .glass-card {
+  max-height:88vh; overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(201,168,76,.3) transparent;
+}
+#slide4 .glass-card::-webkit-scrollbar { width:4px; }
+#slide4 .glass-card::-webkit-scrollbar-thumb { background:rgba(201,168,76,.35); border-radius:2px; }
+
+.bday-badge {
+  display:inline-block;
+  padding:.44rem 1.4rem;
+  border:1px solid rgba(201,168,76,.42);
+  border-radius:50px;
+  font-family:var(--font-body);
+  font-size:.66rem; letter-spacing:.28em; text-transform:uppercase;
+  color:var(--gold-light); margin-bottom:1.2rem;
+  background:rgba(201,168,76,.08);
+}
+.letter-header {
+  font-family:var(--font-heading);
+  font-size:clamp(1.9rem, 4.5vw, 2.9rem);
+  font-weight:600; font-style:italic;
+  background:linear-gradient(135deg, var(--gold-glow), var(--soft-rose));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  filter:drop-shadow(0 0 16px rgba(201,168,76,.5));
+}
+.letter-body {
+  font-family:var(--font-serif);
+  font-size:clamp(.98rem, 2.2vw, 1.14rem);
+  color:rgba(235,225,255,.9);
+  line-height:2.05; font-weight:300; text-align:left;
+}
+.letter-sign {
+  margin-top:1.8rem; text-align:right;
+  font-family:var(--font-heading);
+  font-size:clamp(1.55rem, 3.5vw, 2.2rem); font-style:italic;
+  color:var(--gold-light);
+  filter:drop-shadow(0 0 12px rgba(201,168,76,.55));
+}
+
+/* ════════════════════════════════════════
+   CONFETTI
+════════════════════════════════════════ */
+.confetti-layer { position:fixed; inset:0; z-index:9; pointer-events:none; overflow:hidden; }
+.emoji-float {
+  position:absolute; bottom:-60px;
+  animation:emojiRise linear infinite; opacity:0;
+}
+@keyframes emojiRise {
+  0%  { transform:translateY(0) rotate(0deg) scale(.8); opacity:0; }
+  10% { opacity:1; }
+  80% { opacity:.88; }
+  100%{ transform:translateY(-112vh) rotate(360deg) scale(1.1); opacity:0; }
+}
+
+/* ════════════════════════════════════════
+   NAV DOTS
+════════════════════════════════════════ */
+.nav-dots {
+  position:fixed; bottom:2rem; left:50%; transform:translateX(-50%);
+  display:flex; gap:10px; z-index:20;
+}
+.dot {
+  width:8px; height:8px; border-radius:50%;
+  background:rgba(255,255,255,.22);
+  border:1px solid rgba(255,255,255,.28);
+  transition:all .38s var(--ease-premium);
+  cursor:pointer;
+}
+.dot:hover { background:rgba(201,168,76,.5); border-color:rgba(201,168,76,.6); }
+.dot.active {
+  width:26px; border-radius:4px;
+  background:linear-gradient(90deg, var(--gold-glow), var(--gold));
+  border-color:var(--gold);
+  box-shadow:0 0 12px rgba(201,168,76,.65);
+}
+
+/* ════════════════════════════════════════
+   NAV ARROWS
+════════════════════════════════════════ */
+.nav-arrow {
+  position:fixed; top:50%; transform:translateY(-50%);
+  z-index:20; background:rgba(255,255,255,.06);
+  border:1px solid rgba(200,160,255,.18);
+  backdrop-filter:blur(12px);
+  width:46px; height:46px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer;
+  color:rgba(200,175,255,.7);
+  font-size:1.1rem;
+  transition:all .25s ease;
+  opacity:0; pointer-events:none;
+}
+.nav-arrow.visible { opacity:1; pointer-events:all; }
+.nav-arrow:hover {
+  background:rgba(140,80,220,.25);
+  border-color:rgba(201,168,76,.45);
+  color:var(--gold-light);
+  box-shadow:0 0 20px rgba(140,80,220,.3);
+  transform:translateY(-50%) scale(1.1);
+}
+.nav-arrow:active { transform:translateY(-50%) scale(.95); }
+#arrowLeft  { left:1.2rem; }
+#arrowRight { right:1.2rem; }
+
+/* ════════════════════════════════════════
+   SLIDE 5 — WISHING PAGE
+════════════════════════════════════════ */
+#slide5 .glass-card {
+  max-height:90vh; overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(255,107,157,.3) transparent;
+}
+#slide5 .glass-card::-webkit-scrollbar { width:4px; }
+#slide5 .glass-card::-webkit-scrollbar-thumb { background:rgba(255,107,157,.35); border-radius:2px; }
+
+.wish-eyebrow {
+  display:inline-flex; align-items:center; gap:.5rem;
+  font-family:var(--font-body);
+  font-size:.66rem; letter-spacing:.3em; text-transform:uppercase;
+  color:rgba(255,150,180,.75); margin-bottom:1rem;
+}
+
+.wish-title {
+  font-family:var(--font-heading);
+  font-size:clamp(1.6rem,4vw,2.6rem);
+  font-weight:700; font-style:italic;
+  background:linear-gradient(135deg,#fff8e8 0%,var(--soft-rose) 55%,var(--lavender) 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  filter:drop-shadow(0 0 18px rgba(255,107,157,.5));
+  margin-bottom:.5rem;
+}
+
+.wish-divider {
+  width:60px; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,107,157,.6),transparent);
+  margin:1.2rem auto;
+}
+
+.wish-body {
+  font-family:var(--font-serif);
+  font-size:clamp(1rem,2.3vw,1.15rem);
+  color:rgba(238,228,255,.9);
+  line-height:2.1; font-weight:300;
+  text-align:left;
+  white-space:pre-line;
+}
+
+.wish-sign {
+  margin-top:2rem; text-align:right;
+  font-family:var(--font-heading);
+  font-size:clamp(1.4rem,3vw,2rem); font-style:italic;
+  color:var(--soft-rose);
+  filter:drop-shadow(0 0 12px rgba(255,107,157,.55));
+}
+
+/* heart pulse beside wish title */
+.heart-pulse {
+  display:inline-block;
+  animation: heartbeat 1.4s ease-in-out infinite;
+  font-size:1.4rem; vertical-align:middle; margin-left:.4rem;
+}
+@keyframes heartbeat {
+  0%,100%{ transform:scale(1); }
+  14%    { transform:scale(1.25); }
+  28%    { transform:scale(1); }
+  42%    { transform:scale(1.18); }
+  56%    { transform:scale(1); }
+}
+
+/* ════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════ */
+@media(max-width:600px){
+  .glass-card { padding:2rem 1.4rem; border-radius:20px; }
+  .btn { padding:.8rem 1.9rem; font-size:.72rem; }
+  .btn-back { padding:.55rem 1.4rem; }
+  .open-quote, .close-quote { font-size:4rem; }
+  .nav-arrow { width:38px; height:38px; font-size:.95rem; left:.6rem; }
+  #arrowRight { right:.6rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── BACKGROUND LAYERS ── -->
+<div class="bg-base"></div>
+<div class="bg-orbs"></div>
+<div class="bg-shift"></div>
+<div class="star-field" id="starField"></div>
+<div class="bubbles"   id="bubbles"></div>
+
+<!-- ── PREMIUM FX LAYERS ── -->
+<canvas id="particleCanvas"></canvas>
+<div id="flashOverlay"></div>
+
+<!-- ── CONFETTI ── -->
+<div class="confetti-layer" id="confettiLayer" style="display:none"></div>
+
+<!-- ════════════════════════════════════════
+     SLIDE 1 — WELCOME
+════════════════════════════════════════ -->
+<div class="slides-container">
+
+  <div class="slide state-current" id="slide1">
+    <div class="glass-card">
+      <span class="crown-icon">🫂🤍</span>
+      <h1 class="title-main">Happy 20th Birthday<br>Nehaaahh! ❤️</h1>
+      <div class="gold-line"></div>
+      <p class="subtitle">A Special Surprise From Vismai ✨</p>
+      <div class="btn-row">
+        <button class="btn" onclick="goToSlide(2,1)">Start The Surprise ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════
+       SLIDE 2 — QUOTE
+  ═══════════════════════════════════════ -->
+  <div class="slide state-enter-right" id="slide2">
+    <div class="glass-card">
+      <p class="subtitle" style="margin-bottom:1.8rem">✦ A Thought Just For You ✦</p>
+      <div class="quote-wrap">
+        <span class="open-quote">"</span>
+        <p class="quote-text">
+          Twenty years of magic,<br>
+          a lifetime of wonder<br>
+          still ahead of you.
+        </p>
+        <span class="close-quote">"</span>
+      </div>
+      <div class="gold-line"></div>
+      <p class="quote-attr">— With love, always</p>
+      <div class="btn-row">
+        <button class="btn" onclick="goToSlide(3,2)">Continue 🌸</button>
+        <button class="btn-back" onclick="goToSlide(1,2)">← Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════
+       SLIDE 3 — TYPEWRITER
+  ═══════════════════════════════════════ -->
+  <div class="slide state-enter-right" id="slide3">
+    <div class="glass-card">
+      <p class="subtitle" style="margin-bottom:1.5rem">✦ A Message From The Heart ✦</p>
+      <div class="gold-line"></div>
+      <p id="typewriter"><span class="cursor"></span></p>
+      <div class="btn-row">
+        <div id="typewriterBtn" style="display:none">
+          <button class="btn" onclick="goToSlide(4,3)">Open Letter 💌</button>
+        </div>
+        <button class="btn-back" onclick="goToSlide(2,3)">← Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════
+       SLIDE 4 — LETTER
+  ═══════════════════════════════════════ -->
+  <div class="slide state-enter-right" id="slide4">
+    <div class="glass-card">
+      <div class="bday-badge">❤️ Happy 20th Birthday ❤️</div>
+      <h2 class="letter-header">Dear Neha,</h2>
+      <div class="gold-line"></div>
+      <div class="letter-body">
+        Neha, you're the friend who makes ordinary days feel like main character moments.
+        Thanks for all the laughs, the 2am talks, and for always getting me.
+        Hope this year is your loudest, happiest one yet.
+        Happy birthday, bestfriend.
+      </div>
+      <p class="letter-sign">With Best Wishes,<br>Vismai ✨</p>
+      <div class="btn-row" style="margin-top:1.4rem">
+        <button class="btn" onclick="goToSlide(5,4)">A Special Wish 🌸</button>
+        <button class="btn-back" onclick="goToSlide(3,4)">← Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════
+       SLIDE 5 — WISHING PAGE
+  ═══════════════════════════════════════ -->
+  <div class="slide state-enter-right" id="slide5">
+    <div class="glass-card">
+      <div class="wish-eyebrow">✦ From The Heart ✦</div>
+      <h2 class="wish-title">Happy Birthday, Neha <span class="heart-pulse">🤍</span></h2>
+      <div class="wish-divider"></div>
+      <div class="wish-body">Looking back, I'm honestly grateful for how far we've come. We spent months misunderstanding each other, arguing over things that felt huge at the time, and there were days I wasn't sure we'd make it back to being us.
+
+But we did.
+
+We survived the silence, the stubborn moments, the tears, and the words we didn't mean. Surviving that rough patch didn't just bring us back — it made this friendship stronger than it was before. Now when I think about those fights, I don't feel regret. I feel proud that we chose to work through it instead of walking away.
+
+You stuck around, I stuck around, and somehow we turned all that friction into trust. That's rare. You've seen me at my worst and still chose to stay, and I hope you know I'd do the same for you a thousand times over.
+
+On your birthday, I want you to know how much it means to have someone who can fight with me and still be my safe place. May this year bring you the kind of peace you gave me when things got better, the kind of joy you deserve after everything, and all the wins you've been working for.
+
+Thanks for not giving up on us. Here's to more laughs, fewer fights, and a whole lot more surviving life side by side.</div>
+      <p class="wish-sign">Happy Birthday 🫂🤍<br>— Vismai</p>
+      <div class="btn-row" style="margin-top:1.4rem">
+        <button class="btn-back" onclick="goToSlide(4,5)">← Back</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /slides-container -->
+
+<!-- ── NAV ARROWS ── -->
+<div class="nav-arrow" id="arrowLeft"  onclick="arrowNav(-1)">&#8592;</div>
+<div class="nav-arrow visible" id="arrowRight" onclick="arrowNav(1)">&#8594;</div>
+
+<!-- ── NAV DOTS ── -->
+<div class="nav-dots">
+  <div class="dot active" id="dot1" onclick="dotNav(1)"></div>
+  <div class="dot"        id="dot2" onclick="dotNav(2)"></div>
+  <div class="dot"        id="dot3" onclick="dotNav(3)"></div>
+  <div class="dot"        id="dot4" onclick="dotNav(4)"></div>
+  <div class="dot"        id="dot5" onclick="dotNav(5)"></div>
+</div>
+
+<script>
+/* ═══════════════════════════════
+   STATE
+═══════════════════════════════ */
+let current = 1;
+const TOTAL  = 5;
+let transitioning = false;
+let typewriterTimer = null;
+let confettiInterval = null;
+
+/* ═══════════════════════════════
+   STAR FIELD
+═══════════════════════════════ */
+(function(){
+  const f = document.getElementById('starField');
+  for(let i=0;i<130;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;
+      width:${1+Math.random()*2.4}px;height:${1+Math.random()*2.4}px;
+      animation-duration:${2+Math.random()*4}s;animation-delay:${Math.random()*6}s;
+      opacity:${.1+Math.random()*.5};`;
+    f.appendChild(s);
+  }
+})();
+
+/* ═══════════════════════════════
+   BUBBLES
+═══════════════════════════════ */
+(function(){
+  const w=document.getElementById('bubbles');
+  for(let i=0;i<18;i++){
+    const b=document.createElement('div');
+    b.className='bubble';
+    const sz=35+Math.random()*100;
+    b.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*95}%;
+      --drift:${(Math.random()-.5)*220}px;
+      animation-duration:${9+Math.random()*14}s;animation-delay:${Math.random()*13}s;`;
+    w.appendChild(b);
+  }
+})();
+
+/* ═══════════════════════════════
+   PARTICLE BURST
+═══════════════════════════════ */
+const canvas  = document.getElementById('particleCanvas');
+const ctx     = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas(){
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+function spawnParticles(x, y, dir){
+  const colours = ['#ffe080','#c9a84c','#ff6b9d','#c4aff5','#ffffff','#b080ff'];
+  for(let i=0;i<55;i++){
+    const angle  = (Math.random()*Math.PI*2);
+    const speed  = 2.5 + Math.random()*5;
+    const radius = 2.5 + Math.random()*3.5;
+    particles.push({
+      x, y,
+      vx: Math.cos(angle)*speed * (dir === 'forward' ? 1 : -1) * (0.4 + Math.random()*.8),
+      vy: Math.sin(angle)*speed,
+      alpha: 1,
+      decay: 0.018 + Math.random()*0.022,
+      r: radius,
+      color: colours[Math.floor(Math.random()*colours.length)],
+      gravity: 0.06
+    });
+  }
+}
+
+function animParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles = particles.filter(p=>p.alpha > 0);
+  for(const p of particles){
+    p.x    += p.vx;
+    p.y    += p.vy;
+    p.vy   += p.gravity;
+    p.vx   *= 0.97;
+    p.alpha -= p.decay;
+    ctx.globalAlpha = Math.max(0, p.alpha);
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+    ctx.fillStyle = p.color;
+    ctx.shadowColor = p.color;
+    ctx.shadowBlur  = 8;
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  ctx.shadowBlur  = 0;
+  requestAnimationFrame(animParticles);
+}
+animParticles();
+
+/* ═══════════════════════════════
+   FLASH OVERLAY
+═══════════════════════════════ */
+function flashScreen(){
+  const ov = document.getElementById('flashOverlay');
+  ov.classList.add('flash');
+  setTimeout(()=>ov.classList.remove('flash'), 180);
+}
+
+/* ═══════════════════════════════
+   CORE SLIDE TRANSITION
+═══════════════════════════════ */
+function goToSlide(next, from){
+  if(transitioning || next === current) return;
+  if(next < 1 || next > TOTAL) return;
+  transitioning = true;
+
+  const dir      = next > (from || current) ? 'forward' : 'backward';
+  const prevSlide = document.getElementById('slide'+current);
+  const nextSlide = document.getElementById('slide'+ next);
+
+  /* ── FX ── */
+  flashScreen();
+  spawnParticles(window.innerWidth/2, window.innerHeight/2, dir);
+
+  /* ── Remove all state classes; add anim ── */
+  [prevSlide, nextSlide].forEach(s=>{
+    s.classList.remove('state-current','state-enter-right','state-enter-left',
+                       'state-exit-left','state-exit-right','anim');
+    void s.offsetWidth; // reflow
+  });
+
+  /* Position next slide off-screen based on direction */
+  nextSlide.classList.add(dir==='forward' ? 'state-enter-right' : 'state-enter-left');
+  void nextSlide.offsetWidth;
+
+  /* Enable transitions */
+  prevSlide.classList.add('anim');
+  nextSlide.classList.add('anim');
+
+  /* Apply target states */
+  prevSlide.classList.add(dir==='forward' ? 'state-exit-left' : 'state-exit-right');
+  nextSlide.classList.add('state-current');
+  nextSlide.classList.remove('state-enter-right','state-enter-left');
+
+  /* Pointer events */
+  prevSlide.style.pointerEvents = 'none';
+
+  /* Dots */
+  document.getElementById('dot'+current).classList.remove('active');
+  document.getElementById('dot'+next   ).classList.add('active');
+
+  /* Arrows */
+  updateArrows(next);
+
+  current = next;
+
+  setTimeout(()=>{
+    prevSlide.classList.remove('anim','state-exit-left','state-exit-right');
+    nextSlide.classList.remove('anim');
+    transitioning = false;
+  }, 800);
+
+  /* Slide-specific logic */
+  if(next===3) startTypewriter();
+  if(next===4 || next===5) launchConfetti();
+  else stopConfetti();
+}
+
+/* ═══════════════════════════════
+   ARROW / DOT HELPERS
+═══════════════════════════════ */
+function updateArrows(n){
+  const left  = document.getElementById('arrowLeft');
+  const right = document.getElementById('arrowRight');
+  left .classList.toggle('visible', n > 1);
+  right.classList.toggle('visible', n < TOTAL);
+}
+
+function arrowNav(dir){
+  goToSlide(current + dir, current);
+}
+function dotNav(n){
+  goToSlide(n, current);
+}
+
+/* ═══════════════════════════════
+   KEYBOARD
+═══════════════════════════════ */
+document.addEventListener('keydown', e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown') arrowNav(1);
+  if(e.key==='ArrowLeft' ||e.key==='ArrowUp')   arrowNav(-1);
+});
+
+/* ═══════════════════════════════
+   TOUCH / SWIPE
+═══════════════════════════════ */
+let touchStartX = 0, touchStartY = 0;
+document.addEventListener('touchstart', e=>{
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, {passive:true});
+document.addEventListener('touchend', e=>{
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if(Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 48){
+    arrowNav(dx < 0 ? 1 : -1);
+  }
+}, {passive:true});
+
+/* ═══════════════════════════════
+   TYPEWRITER
+═══════════════════════════════ */
+const twText = "Neha, turning 20 is more than just a number — it's the beginning of a whole new chapter, one filled with endless possibilities and adventures waiting for you. Your kindness, your laughter, and your spirit make every room brighter. I hope this year brings you everything you've ever dreamed of and more. 🌟";
+
+function startTypewriter(){
+  clearTimeout(typewriterTimer);
+  const el = document.getElementById('typewriter');
+  el.innerHTML = '<span class="cursor"></span>';
+  document.getElementById('typewriterBtn').style.display='none';
+  let i=0;
+  function type(){
+    if(i<=twText.length){
+      el.innerHTML = twText.slice(0,i)+'<span class="cursor"></span>';
+      i++;
+      typewriterTimer = setTimeout(type, i<5?80:34);
+    } else {
+      document.getElementById('typewriterBtn').style.display='block';
+    }
+  }
+  setTimeout(type, 500);
+}
+
+/* ═══════════════════════════════
+   CONFETTI
+═══════════════════════════════ */
+const emojis=['❤️','🌸','✨','🎂','🎉','🎊','💫','⭐','🌺','🦋','💖','🎈','🍰','👑','💎','🌟'];
+
+function launchConfetti(){
+  const layer=document.getElementById('confettiLayer');
+  layer.style.display='block';
+  layer.innerHTML='';
+
+  function spawn(){
+    const e=document.createElement('div');
+    e.className='emoji-float';
+    e.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    const dur=5+Math.random()*7, delay=Math.random()*.7;
+    e.style.cssText=`left:${Math.random()*98}%;animation-duration:${dur}s;
+      animation-delay:${delay}s;font-size:${1.1+Math.random()*1.1}rem;`;
+    layer.appendChild(e);
+    parseTwemoji(e);
+    setTimeout(()=>e.remove(),(dur+delay+1)*1000);
+  }
+  for(let i=0;i<30;i++) setTimeout(spawn,i*160);
+  confettiInterval = setInterval(spawn, 580);
+}
+function stopConfetti(){
+  clearInterval(confettiInterval);
+  document.getElementById('confettiLayer').style.display='none';
+}
+
+/* init arrows */
+updateArrows(1);
+
+/* ═══════════════════════════════
+   TWEMOJI — parse whole page
+═══════════════════════════════ */
+function parseTwemoji(root){
+  twemoji.parse(root || document.body, {
+    folder: 'svg',
+    ext: '.svg',
+    base: 'https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/'
+  });
+}
+// Initial full-page parse once DOM is ready
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', ()=> parseTwemoji());
+} else {
+  parseTwemoji();
+}
+</script>
+</body>
+</html>
